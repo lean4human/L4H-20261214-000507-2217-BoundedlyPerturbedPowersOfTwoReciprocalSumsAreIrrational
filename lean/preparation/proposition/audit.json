@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n 等于零时基项为 1。取 b 0 为 1 得到分母 2，b 0 等于负 1 会使分母为零。",
+      "clause": "powers-of-two",
+      "conclusion": "所问是固定该幂序列后，对每个合格扰动所得的实数和是否无理。",
+      "definitions": "Lean 先在 ℕ 中取 2 的 n 次幂，再嵌入 ℤ 后与整数 b n 相加，得到题面的分母。",
+      "dependencies": "自然数幂嵌入整数后与扰动相加，整数分母转成实数仍保留值与非零性。",
+      "hypotheses": "基项由自然数次幂保证为正。扰动前提要求每项分母非零，允许有限个分母为负。",
+      "nonvacuity": "常值序列 b n 等于 1 给出正的分母 2 的 n 次幂加 1，各条件同时成立。",
+      "quantifiers": "底数 2 固定，指数 n 遍及所有自然数。外层全称量词对整条扰动序列 b 取值。",
+      "scope_and_credit": "这是 Erdős 与 Graham 专著第 63 页明确列出的二的幂问题，可独立于同段的阶乘问题回答。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "常值和非常值序列都在量词范围内。正负扰动可混用，只需逐项满足两项非零条件。",
+      "clause": "integer-sequence-quantifier",
+      "conclusion": "四个前提逐一施加后断言该序列所得的和无理，这是对合格 b 的全称命题。",
+      "definitions": "自然数表示序列位置，ℤ 表示可正可负的扰动。b n 是在位置 n 取函数值。",
+      "dependencies": "函数类型与 Set.range 将同一条序列传给各项前提和实数级数。",
+      "hypotheses": "任何给定 b 要同时满足两侧有界、逐项扰动非零和逐项分母非零。",
+      "nonvacuity": "例如第零项取 1，之后每项取负 1，则扰动有界且各分母为正。该序列合格且出现负扰动。",
+      "quantifiers": "∀ b 量化整个 ℕ 到 ℤ 的函数。各条件均在绑定 b 之后施加，允许 b 随 n 变化。",
+      "scope_and_credit": "Erdős Problems 264 主文固定整值序列的量词和限制。Erdős 1988 年第 102 页的 Borwein 转述针对固定参数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "C 等于零时只有全零序列满足绝对值界，逐项扰动非零排除它。正的界允许负扰动。",
+      "clause": "uniform-two-sided-bound",
+      "conclusion": "全称命题覆盖任意有限统一界下的各条合格序列，任何一条这样的序列给出有理和即可否证。",
+      "definitions": "整数值域若有下界 L 与上界 U，取 C 为 0、U、负 L 中的最大值即可得到绝对值界。",
+      "dependencies": "Set.range 包含所有 b n。整数序的上界与下界可合成对全值域统一的绝对值界。",
+      "hypotheses": "有限实数绝对值界可向上取整得到双侧整数界。把界增大 1 即可由非严格界得到严格界。",
+      "nonvacuity": "常值扰动 1 的两侧界均可取 1，且各分母非零，两个有界前提可以同时满足。",
+      "quantifiers": "对每个已选扰动序列，存在独立于 n 的上下界。不同扰动序列可有不同的界。",
+      "scope_and_credit": "1980 年专著第 63 页及 1988 年重述第 105 页使用绝对值小于 C，E264 主文用 bounded。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 等于零时两个禁值分别为负 1 和 0。使用 b 0 等于 1 可合法补齐首项。",
+      "clause": "pointwise-nonzero-conditions",
+      "conclusion": "对同时满足两条逐项条件的 b 断言无理性。文献中的正扰动反例满足两条条件。",
+      "definitions": "第一条值域是整数函数 n 映到幂加扰动的值域，第二条检查扰动函数本身。",
+      "dependencies": "整数到实数的嵌入保留非零，分母前提保证 Lean 的除法表达数学上的实数倒数。",
+      "hypotheses": "两项约束分别排除 b n 等于负的 2 的 n 次幂和 b n 等于零，必须同时满足。",
+      "nonvacuity": "全取 1 即可同时避开两类禁值。若只改变 b 0 为 0 或负 1，则会各违反一条不同的前提。",
+      "quantifiers": "两条值域不含零分别等价于对所有 n 的分母非零和扰动非零，条件逐项成立。",
+      "scope_and_credit": "E264 主文明确写出两项非零。Kovač 与 Tao 第 2.1.3 节脚注 3 说明早期两处文字未明确要求扰动逐项非零。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有限个早期负分母不妨碍绝对收敛。逐项非零保证有限前缀中的倒数都有定义。",
+      "clause": "real-series-and-irrationality",
+      "conclusion": "wishpool_solution 要证全称无理性。wishpool_disproof 要证其否定，一条合格 b 给出有理实和即可。",
+      "definitions": "分子 1 定型为实数，整数分母嵌入实数。Irrational 表示该实数不能表示为有理数。",
+      "dependencies": "几何级数比较给出对每条合格 b 的绝对收敛，保证 Mathlib 的 tsum 表示题面的普通级数和。",
+      "hypotheses": "由统一界 C 可选 N，使 n 至少为 N 时 2 的 n 次幂至少为 2C。尾项绝对值于是至多为 2 除以 2 的 n 次幂。",
+      "nonvacuity": "第 5 节的扰动取值在 1 到 5 之间，正整数下标之和为四分之三。用 b 0 等于 1 补齐即得四分之五。",
+      "quantifiers": "外层对所有合格的 b 断言无理性，内层 ∑' 遍历同一序列的全部自然数位置。",
+      "scope_and_credit": "Kovač 与 Tao 的 arXiv 第 4 版第 5 节末段给出精确有理和，完整否证二的幂分支。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "限制时只是删掉 n 等于零的项，原先从 1 开始的 2 的 n 次幂保持原指数。",
+      "clause": "index-origin",
+      "conclusion": "从零起与从一起的和仅相差一个有理首项，和的有理或无理性质等价。",
+      "definitions": "从零起时 2 的零次幂等于 1。取 b 0 为 1 会新增实数项二分之一。",
+      "dependencies": "绝对收敛许可分出首项，实数的有理数子集对有理数平移封闭。",
+      "hypotheses": "补齐时可把统一界增大到原界与 1 中较大者。新增扰动为 1，分母为 2，两项均非零。",
+      "nonvacuity": "文献正下标的四分之三可补成自然数下标的四分之五，直接给出合法反例的换算。",
+      "quantifiers": "每条从零起的合格序列限制到 n 至少为 1 仍合格，每条从一起的合格序列都可补齐。",
+      "scope_and_credit": "Kovač 与 Tao 从 1 起求和。Niedzielski 的 Palomar 声明和本站 Target 都从零起。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "322f65766a2c36ed08c2820db43a6187197754e17fc7c6bedf6b4a550d977363",
+  "repository": "lean4human/L4H-20261214-000507-2217-BoundedlyPerturbedPowersOfTwoReciprocalSumsAreIrrational",
+  "reviewer_operation": "site-review-kheA1R_0W8RL5m1uikpqSyoNopNA72p9oOEkZLT1Y1M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "已核对 revision 3 的冻结 README、Target.lean 和同版管理回读，固定提交为 857849bdf18430bba6985555cb4384e9d0e0b31d。目标 SHA-256 为 c4bc6a78aedfac03cad5a18d1264a89cd775f7a5d17fc0442745629c24306da3，和坐标一致。指定 KaTeX 0.19.1 对英中题面各 3 式、假设各 10 式逐式严格渲染通过。实际输出包含以零为下限、无穷为上限的求和号及分式，假设输出正确的 ≥、≤ 和实数域符号。\n\nPaul Erdős 与 Ronald L. Graham 的 1980 年专著 PDF 第 59 页对应印刷第 63 页。同一末段先述双重指数例，再写 “although we do not know about” 并列二的幂和阶乘，又问有无多项式增长的例子。Paul Erdős 1988 年重述的 Rényi PDF 第 4 页对应印刷第 105 页，以 “Another possibility” 起首的段落复述两问，又问有无指数增长的例子。两条引文的公开 URL 字节均与对应固定扫描件一致。1988 年第 105 页对 Borwein 的回指可在第 102 页核对为固定参数 r 的倒数级数结果，范围小于逐项可变的 b_n。https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=59  https://users.renyi.hu/~p_erdos/1988-22.pdf#page=4\n\nE264 网页固定捕获 SHA-256 为 f5b9cb34a741ef3f99e025c290743617b8c679fa5cd49d0ffd4ec1967099bdbd。主文明确写出 a_n+b_n 和 b_n 对每个 n 均非零，并列二的幂和阶乘两个实例。1980 年与 1988 年文本均未明定 b_n 逐项非零，Kovač 与 Tao 第 2.1.3 节脚注 3 对此有说明。若容许全零扰动，从 1 起的未扰动和为 1。冻结题采用 E264 的逐项非零版本，保留合格扰动的全称量词、实数无理性和下标等价，完整刻画二的幂实例。管理记录对原始专著保留作者、sourceYear 1980、印刷页和出处。分类 open-question 对应原始出处的提问，number-theory 对应学科，monograph 对应主来源，erdos-problems 对应题集。https://www.erdosproblems.com/264#content\n\nKovač 与 Tao 的 arXiv:2406.17593v4 版本日期为 2025 年 7 月 14 日。第 2.1.3 节定理 2.5 要求基序列严格递增且取正整数，未扰动倒数级数收敛，并且基项平方乘以后续倒数平方和的下极限大于零。二的幂的未扰动级数为几何级数，后一个量恒为三分之一。第 5 节 S5.p11 直接证明存在一条从 1 起的扰动序列，取值在 1 至 5 之间，和为四分之三。添 b 0 等于 1 得有理和四分之五，其各项正扰动也适用历史表述。阶乘的平方尾乘积至多是 1 除以 ((n+1) 的平方减 1)，故定理 2.5 的条件在该分支失效。定理 2.7 讨论指定增长率下某条无理性序列的存在。管理端的 written-proof 角色与第 5 节特化定位相符。arXiv 记录标明非独占分发许可。https://arxiv.org/html/2406.17593v4#S5.p11  https://arxiv.org/abs/2406.17593v4\n\nPalomar 条目 PALOMAR-2026-12-04-000002 第 1 版为 Skyler Niedzielski 登记 Erdos264.erdos_264.parts.i。挑战文件第 72 至 80 行与解答实现第 26 至 29、448 至 488 行的定义及陈述相符。公开固定实现与本地证据逐字相同。它调用一般否证，并用几何级数和下一项给出的四分之一乘积下界验证全部前提。一般否证构造有界非零扰动并证其 tsum 等于有理数。该反证涵盖本站从零起的完整目标。固定仓库 LICENSE 的公开字节摘要与 Palomar 登记一致，许可为 Apache-2.0。管理端 prior-solution 角色、作者、固定声明链接和方向均相符。Palomar 记录自己的工作流 46989053200 第 1 次核验，挑战与解答入口摘要均吻合。本站状态由同一目标上证明 PR 固定提交的必需 CI、同次运行产物及本站接收回执决定。本次交付为来源准入审核。https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000002&version=1  https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/6ae55c74e39741652d5c8a33a0b3fd84185253c7/FormalConjecturesProofs/Erdos264FC.lean#L448  https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/6ae55c74e39741652d5c8a33a0b3fd84185253c7/LICENSE",
+  "source_digest": "739b9aa0a5f15f63c62e16c700fe234d76a37a16dd5cc2c8ab6f5e3dd33ed3bd",
+  "target_id": "proposition"
+}

@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "c4bc6a78aedfac03cad5a18d1264a89cd775f7a5d17fc0442745629c24306da3",
-      "source": {
-        "revision": "857849bdf18430bba6985555cb4384e9d0e0b31d",
-        "path": "README.md",
-        "sha256": "739b9aa0a5f15f63c62e16c700fe234d76a37a16dd5cc2c8ab6f5e3dd33ed3bd",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "1980 monograph, printed p. 63, bounded additive perturbation question. Erdős Problems 264, main text, specifies that every perturbation is nonzero.",
-        "prior_credit": "Paul Erdős and Ronald L. Graham posed the question. Vjekoslav Kovač and Terence Tao gave a counterexample in On Several Irrationality Problems for Ahmes Series. Skyler Niedzielski’s Lean formalization of the negative answer is registered in Palomar."
-      },
       "reading": {
         "en": {
           "statement": "Set $a_n=2^n$. For every bounded integer sequence $(b_n)$ satisfying the assumptions, is the following sum irrational? $$\\sum_{n=0}^{\\infty}\\frac{1}{a_n+b_n}$$",
@@ -36,7 +23,44 @@
           "title": "埃尔德什与格雷厄姆关于二的幂有界扰动倒数和的无理性问题",
           "value": "闭合命题固定二的幂一问的全部扰动范围，核验其否定即可独立回答该问。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "任给绝对值界 C，自足够大的 n 起有 2 的 n 次幂至少为 2C，几何级数控制倒数尾。正下标版补 b 0 等于 1 可加入有理项二分之一，也可从零下标版删掉首项。",
+        "correspondence": {
+          "conclusion": "目标 P 是所有合格 b 的实数倒数和无理。原问可由 P 的证明或 ¬P 的证明回答。已有外部解答给出一条合格 b 的有理和，方向是 ¬P。",
+          "correspondence": "管理回读的命题体与 Target.lean 中 wishpool_target_prop 的定义体逐字一致。展开固定 Palomar 证明中的 IsIrrationalitySequence 并代入自然数幂 2 ^ ·，得到同一命题体。双语题面与假设和同版管理稿一致。KaTeX 0.19.1 对实际英中各 13 个公式严格渲染通过，核对了实数域、上下界、下标和分式。",
+          "definitions": "固定 a_n 为 2 的 n 次幂。对自然数位置的整数扰动 b_n，分母是整数和 a_n+b_n，再嵌入实数取倒数。两侧有界等价于存在统一绝对值界。",
+          "hypotheses": "每条扰动有自己的统一有限界，所有位置都必须满足扰动非零和分母非零。允许任意符号的非零整数扰动，只要同时满足各项条件。",
+          "reviewer": "site-review-kheA1R_0W8RL5m1uikpqSyoNopNA72p9oOEkZLT1Y1M",
+          "scope": "二的幂和阶乘在 E264 主文是各自可回答的实例，专著另问能否多项式增长，1988 年重述另问能否指数增长。当前目标完整回答二的幂实例。Kovač 与 Tao 的第 2.5 定理给出一般充分否证条件，第 5 节特化得到本题反例。阶乘及增长率问题超出本站这一目标。",
+          "source_statement": "1980 年专著印刷第 63 页末段和 Erdős 1988 年重述印刷第 105 页都明确提出二的幂及阶乘两问。本站按固定捕获的 Erdős Problems 264 主文中两项逐项非零条件，录入二的幂一问。"
+        },
+        "dependencies": "Formal Conjectures 提交 9bc65daced6ad17f08f3fada894af359ce75c38b 的 264.lean 供语义对照，其 parts.i 为带 sorry 的声明。实际证明是 Palomar 第 1 版所列 Niedzielski 在 6ae55c74e39741652d5c8a33a0b3fd84185253c7 的 Erdos264FC.lean 第 448 行。该提交的 LICENSE 为 Apache-2.0，SHA-256 为 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30。Palomar 核验自己的固定挑战、解答和 Lean 4.35.0 工具链。本站验收须核对本站固定目标、证明 PR 的提交和同次运行的必需 CI 结论与产物。",
+        "domains": "n 从自然数零起，b 取整数值，幂在自然数中求值。加法在整数中完成，倒数与级数和位于实数域，结论使用实数的无理性。",
+        "evidence": {
+          "audit_sha256": "73cb52687eb38cf6598da34d5970b099e6dadd57ec8f2c34c99968775fd0a9c5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "322f65766a2c36ed08c2820db43a6187197754e17fc7c6bedf6b4a550d977363"
+        },
+        "nonvacuity": "常值扰动 1 验证前提有解。Kovač 与 Tao 选自 1 到 5 的正扰动得到从一起的有理和四分之三，补首项后为四分之五，给出全称命题的有效反例。",
+        "preparer": "site-publication-857849bdf18430bba6985555cb4384e9d0e0b31d",
+        "reviewer": "site-review-kheA1R_0W8RL5m1uikpqSyoNopNA72p9oOEkZLT1Y1M",
+        "source_sha256": "739b9aa0a5f15f63c62e16c700fe234d76a37a16dd5cc2c8ab6f5e3dd33ed3bd",
+        "target_digest": "c4bc6a78aedfac03cad5a18d1264a89cd775f7a5d17fc0442745629c24306da3"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "1980 monograph, printed p. 63, bounded additive perturbation question. Erdős Problems 264, main text, specifies that every perturbation is nonzero.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős and Ronald L. Graham posed the question. Vjekoslav Kovač and Terence Tao gave a counterexample in On Several Irrationality Problems for Ahmes Series. Skyler Niedzielski’s Lean formalization of the negative answer is registered in Palomar.",
+        "revision": "857849bdf18430bba6985555cb4384e9d0e0b31d",
+        "sha256": "739b9aa0a5f15f63c62e16c700fe234d76a37a16dd5cc2c8ab6f5e3dd33ed3bd"
+      },
+      "state": "ready",
+      "target_digest": "c4bc6a78aedfac03cad5a18d1264a89cd775f7a5d17fc0442745629c24306da3"
     }
   }
 }
