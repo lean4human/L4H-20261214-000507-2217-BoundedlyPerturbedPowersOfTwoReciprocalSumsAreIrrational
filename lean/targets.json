@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-000507-2217-BoundedlyPerturbedPowersOfTwoReciprocalSumsAreIrrational",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c4bc6a78aedfac03cad5a18d1264a89cd775f7a5d17fc0442745629c24306da3",
+      "source": {
+        "revision": "fefb8e14be094ae803417656afc665defdc7fffe",
+        "path": "README.md",
+        "sha256": "f0226ad5ef9185f26c709766dd03b2d2fdc4423ea84ea1afba23967bbc515483",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "1980 monograph, printed p. 63, bounded additive perturbation question. Erdős Problems 264, main text, specifies that every perturbation is nonzero.",
+        "prior_credit": "Paul Erdős and Ronald L. Graham posed the question. Vjekoslav Kovač and Terence Tao gave a counterexample in On Several Irrationality Problems for Ahmes Series. Skyler Niedzielski’s Lean formalization of the negative answer is registered in Palomar."
+      },
+      "reading": {
+        "en": {
+          "statement": "Set $a_n=2^n$. For every bounded integer sequence $(b_n)$ satisfying the assumptions, is the following sum irrational? $$\\sum_{n=0}^{\\infty}\\frac{1}{a_n+b_n}$$",
+          "title": "Erdős and Graham’s irrationality question for bounded perturbations of powers of two",
+          "value": "The closed proposition represents the universal assertion for powers of two. Its kernel-checked disproof settles the first question independently."
+        },
+        "zh": {
+          "statement": "令 $a_n=2^n$。对每个满足下述条件的有界整数序列 $(b_n)$，下列级数的和都是无理数吗？$$\\sum_{n=0}^{\\infty}\\frac{1}{a_n+b_n}$$",
+          "title": "埃尔德什与格雷厄姆关于二的幂有界扰动倒数和的无理性问题",
+          "value": "闭合命题固定二的幂一问的全部扰动范围，核验其否定即可独立回答该问。"
+        }
+      }
+    }
+  }
 }
